@@ -47,3 +47,9 @@ def test_search_one_level_of_a_folder(home):
 def test_a_notebook_is_given_by_its_path_from_the_home_folder(home):
     cells = get_ipynb_cells_source("~/my_notebooks/fruit.ipynb")
     assert cells == NOTEBOOKS["fruit.ipynb"]
+
+
+def test_a_folder_may_have_fewer_notebooks_than_results(home):
+    search = SearchNotebooks("~/my_notebooks")  # 10 results by default
+    assert search("guitar")[0] == "music.ipynb"
+    assert int(search.search_notebook("music.ipynb")("violin")[0][1]) == 1
