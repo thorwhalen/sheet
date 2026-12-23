@@ -75,10 +75,13 @@ class SearchNotebooks(SearchStore):
             src = notebook_dir_of_first_server_found()
             print(f"No src was specified, so I'll use: {src}")
 
+        src = os.path.expanduser(src)
         assert os.path.isdir(
             src
         ), f"Right now, only a directory can be used as a source"
-        store = LocalBinaryStore(src + "{}.ipynb", max_levels=max_levels)
+        store = LocalBinaryStore(
+            os.path.join(src, "{}.ipynb"), max_levels=max_levels
+        )
         super().__init__(store, n_neighbors=n_hit_files, tokenizer=tokenizer)
         self.n_hit_files = n_hit_files
         self.n_hit_cells = n_hit_cells
