@@ -17,8 +17,9 @@ def get_byte_contents(src=None):
     if src is None:
         src = default_src()
     if isinstance(src, str):
-        if os.path.isfile(src):
-            with open(src, "rb") as fp:
+        path = os.path.expanduser(src)
+        if os.path.isfile(path):
+            with open(path, "rb") as fp:
                 return fp.read()
     elif hasattr(src, "read"):
         return src.read()

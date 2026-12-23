@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from sheet.contents import SearchNotebooks
+from sheet.contents import SearchNotebooks, get_ipynb_cells_source
 
 NOTEBOOKS = {
     "fruit.ipynb": ["ripe apples and pears", "a basket of cherries"],
@@ -42,3 +42,8 @@ def test_search_the_notebooks_of_a_folder(home, start, end):
 def test_search_one_level_of_a_folder(home):
     search = SearchNotebooks("~/my_notebooks", n_hit_files=1, max_levels=0)
     assert set(search.store) == {"fruit.ipynb", "music.ipynb"}
+
+
+def test_a_notebook_is_given_by_its_path_from_the_home_folder(home):
+    cells = get_ipynb_cells_source("~/my_notebooks/fruit.ipynb")
+    assert cells == NOTEBOOKS["fruit.ipynb"]
