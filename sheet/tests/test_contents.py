@@ -28,7 +28,7 @@ def home(tmp_path, monkeypatch):
     return tmp_path
 
 
-@pytest.mark.parametrize("end", ["", "/"])
+@pytest.mark.parametrize("end", ["", "/", "//"])
 @pytest.mark.parametrize("start", ["~", "{home}"])
 def test_search_the_notebooks_of_a_folder(home, start, end):
     src = start.format(home=home) + "/my_notebooks" + end

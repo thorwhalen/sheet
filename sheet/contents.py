@@ -76,7 +76,7 @@ class SearchNotebooks(SearchStore):
             src = notebook_dir_of_first_server_found()
             print(f"No src was specified, so I'll use: {src}")
 
-        src = os.path.expanduser(src)
+        src = os.path.normpath(os.path.expanduser(src))  # no final slash, one kind only
         assert os.path.isdir(
             src
         ), f"Right now, only a directory can be used as a source"
