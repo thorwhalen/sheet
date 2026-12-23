@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-22T17:15:03Z",
+  "built_at": "2026-12-23T21:51:32Z",
   "package": {
     "name": "sheet",
     "version": "0.0.5",
@@ -9,28 +9,28 @@
   },
   "git": {
     "available": true,
-    "commit": "513f45bab8caaa0366e5a4d3a37784d3cf41a9b9",
-    "short_commit": "513f45b",
+    "commit": "edc3b77d7628a832274b8254c6d9fa19c8006d46",
+    "short_commit": "edc3b77",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/sheet",
-    "commit_url": "https://github.com/thorwhalen/sheet/commit/513f45bab8caaa0366e5a4d3a37784d3cf41a9b9",
+    "commit_url": "https://github.com/thorwhalen/sheet/commit/edc3b77d7628a832274b8254c6d9fa19c8006d46",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/sheet",
-    "sha": "513f45bab8caaa0366e5a4d3a37784d3cf41a9b9",
+    "sha": "edc3b77d7628a832274b8254c6d9fa19c8006d46",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "45048157324",
-    "run_url": "https://github.com/thorwhalen/sheet/actions/runs/45048157324",
+    "run_id": "51446215668",
+    "run_url": "https://github.com/thorwhalen/sheet/actions/runs/51446215668",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,14 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.5",
-    "relation": "same",
+    "latest": "0.0.6",
+    "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/sheet && cd sheet\ngit checkout 513f45bab8caaa0366e5a4d3a37784d3cf41a9b9\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/sheet && cd sheet\ngit checkout edc3b77d7628a832274b8254c6d9fa19c8006d46\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.0.5) is behind the latest release on PyPI (0.0.6): `pip install sheet` gives newer code than these docs describe."
+    ]
   }
 }

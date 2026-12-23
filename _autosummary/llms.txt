@@ -2,7 +2,6 @@
 
 > Tools to extract content from ipython (jupyter) notebooks
 
-
 ## Pages in this subsection
 
 - [sheet](sheet.html.md): Grab stuff from an ipython/jupyter notebook.

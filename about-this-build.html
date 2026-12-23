@@ -115,10 +115,13 @@
 
 <section id="about-this-build">
 <h1>About this build<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#about-this-build">¶</a></h1>
-<p>This documentation was built on <strong>2026-11-22 17:15 UTC</strong> from commit <a href="https://github.com/thorwhalen/sheet/commit/513f45bab8caaa0366e5a4d3a37784d3cf41a9b9"><code>513f45b</code></a> on branch <code>master</code>, for <strong>sheet 0.0.5</strong> (from <code>pyproject.toml</code>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.</p>
+<p>This documentation was built on <strong>2026-12-23 21:51 UTC</strong> from commit <a href="https://github.com/thorwhalen/sheet/commit/edc3b77d7628a832274b8254c6d9fa19c8006d46"><code>edc3b77</code></a> on branch <code>master</code>, for <strong>sheet 0.0.5</strong> (from <code>pyproject.toml</code>).</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The documentation and the package may be misaligned:</p>
+<ul class="simple">
+<li><p>The documented version (0.0.5) is behind the latest release on PyPI (0.0.6): <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">sheet</span></code> gives newer code than these docs describe.</p></li>
+</ul>
 </div>
 <section id="source">
 <h2>Source<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#source" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#source'">¶</a></h2>
@@ -130,7 +133,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Commit</p></td>
-<td><p><a href="https://github.com/thorwhalen/sheet/commit/513f45bab8caaa0366e5a4d3a37784d3cf41a9b9"><code>513f45bab8caaa0366e5a4d3a37784d3cf41a9b9</code></a></p></td>
+<td><p><a href="https://github.com/thorwhalen/sheet/commit/edc3b77d7628a832274b8254c6d9fa19c8006d46"><code>edc3b77d7628a832274b8254c6d9fa19c8006d46</code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Branch</p></td>
 <td><p><code>master</code></p></td>
@@ -160,13 +163,13 @@
 <td><p><code>thorwhalen/sheet</code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Run</p></td>
-<td><p><a href="https://github.com/thorwhalen/sheet/actions/runs/45048157324">45048157324</a></p></td>
+<td><p><a href="https://github.com/thorwhalen/sheet/actions/runs/51446215668">51446215668</a></p></td>
 </tr>
 <tr class="row-even"><td><p>Ref</p></td>
 <td><p><code>refs/heads/master</code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Event commit</p></td>
-<td><p><code>513f45bab8caaa0366e5a4d3a37784d3cf41a9b9</code> (in the history of the built commit)</p></td>
+<td><p><code>edc3b77d7628a832274b8254c6d9fa19c8006d46</code> (in the history of the built commit)</p></td>
 </tr>
 </tbody>
 </table>
@@ -181,7 +184,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>epythet</p></td>
-<td><p>0.2.23</p></td>
+<td><p>0.2.32</p></td>
 </tr>
 <tr class="row-odd"><td><p>Sphinx</p></td>
 <td><p>9.1.1</p></td>
@@ -230,14 +233,14 @@
 </section>
 <section id="package-on-pypi">
 <h2>Package on PyPI<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#package-on-pypi" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#package-on-pypi'">¶</a></h2>
-<p>Latest release: <a href="https://pypi.org/project/sheet/0.0.5/">0.0.5</a>, the same as the documented version.</p>
+<p>Latest release: <a href="https://pypi.org/project/sheet/0.0.6/">0.0.6</a>, newer than the documented version (0.0.5).</p>
 </section>
 <section id="site"><h2>Site</h2><table class="docutils align-default"><tbody><tr><td><p>Modules documented</p></td><td><p>5</p></td></tr><tr><td><p>Objects documented</p></td><td><p>9</p></td></tr></tbody></table></section>
 <section id="reproduce">
 <h2>Reproduce<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#reproduce" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#reproduce'">¶</a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/thorwhalen/sheet<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>sheet
-</span><span id="line-2">git<span class="w"> </span>checkout<span class="w"> </span>513f45bab8caaa0366e5a4d3a37784d3cf41a9b9
-</span><span id="line-3">pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"epythet==0.2.23"</span>
+</span><span id="line-2">git<span class="w"> </span>checkout<span class="w"> </span>edc3b77d7628a832274b8254c6d9fa19c8006d46
+</span><span id="line-3">pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"epythet==0.2.32"</span>
 </span><span id="line-4">epythet<span class="w"> </span>quickstart<span class="w"> </span>.<span class="w"> </span>--ignore<span class="w"> </span>tests/<span class="w"> </span>scrap/<span class="w"> </span>examples/
 </span></code></pre></div>
 </div>
