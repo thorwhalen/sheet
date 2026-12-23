@@ -19,7 +19,7 @@ dependencies = [
     "ipykernel",
     "jupyter_server",
     "lined",
-    "grub",
+    "grub>=0.1.13",  # searches a store with fewer documents than results
     "py2store",
 ]
 

@@ -17,8 +17,9 @@ def get_byte_contents(src=None):
     if src is None:
         src = default_src()
     if isinstance(src, str):
-        if os.path.isfile(src):
-            with open(src, "rb") as fp:
+        path = os.path.expanduser(src)
+        if os.path.isfile(path):
+            with open(path, "rb") as fp:
                 return fp.read()
     elif hasattr(src, "read"):
         return src.read()
@@ -75,10 +76,13 @@ class SearchNotebooks(SearchStore):
             src = notebook_dir_of_first_server_found()
             print(f"No src was specified, so I'll use: {src}")
 
+        src = os.path.normpath(os.path.expanduser(src))  # no final slash, one kind only
         assert os.path.isdir(
             src
         ), f"Right now, only a directory can be used as a source"
-        store = LocalBinaryStore(src + "{}.ipynb", max_levels=max_levels)
+        store = LocalBinaryStore(
+            os.path.join(src, "{}.ipynb"), max_levels=max_levels
+        )
         super().__init__(store, n_neighbors=n_hit_files, tokenizer=tokenizer)
         self.n_hit_files = n_hit_files
         self.n_hit_cells = n_hit_cells
