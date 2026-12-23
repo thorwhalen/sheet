@@ -1,4 +1,5 @@
 """General utils"""
+
 import tokenize
 from itertools import groupby
 from io import BytesIO
@@ -28,11 +29,12 @@ from collections.abc import Callable
 #     if len(group_items):
 #         yield group, group_items  # yield what ever is remaining
 
+
 def comment_or_other(token):
     if token.type == tokenize.COMMENT:
-        return 'comment'
+        return "comment"
     else:
-        return 'other'
+        return "other"
 
 
 def code_snippets(code_src, token_to_group=comment_or_other):
@@ -43,6 +45,5 @@ def code_snippets(code_src, token_to_group=comment_or_other):
         group_tokens = [x[:2] for x in group_tokens]
         if len(group_tokens):
             # print(len(group_tokens))
-            yield group, ''.join(x[1] for x in group_tokens)
+            yield group, "".join(x[1] for x in group_tokens)
             # yield group, tokenize.untokenize(group_tokens)
-

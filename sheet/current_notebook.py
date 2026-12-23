@@ -1,6 +1,7 @@
 """
 Old code that was used to do things like get notebook lists, urls/rootdir thereof, kernel ids
 """
+
 import os
 import subprocess
 from urllib.request import urlopen
@@ -8,6 +9,7 @@ from urllib.parse import urljoin
 import json
 
 from ipykernel.connect import get_connection_file
+
 try:  # modern jupyter (notebook >= 7 is built on jupyter_server)
     from jupyter_server import serverapp as _server_app
 except ImportError:  # pragma: no cover  (legacy notebook < 7)
@@ -70,9 +72,7 @@ def _get_path_of_notebook(url, token=None, kernel_id=None):
                 elif "notebook" in sess and "path" in sess["notebook"]:
                     return sess["notebook"]["path"]
                 else:
-                    raise ValueError(
-                        f"Couldn't find a path in session info {sess}"
-                    )
+                    raise ValueError(f"Couldn't find a path in session info {sess}")
     return NotebookPathNotFound  # if no found
 
 
@@ -99,13 +99,17 @@ def url_token_and_notebook_dir_of_first_server_found(server_filt=None):
 
 def notebook_dir_of_first_server_found(server_filt=None):
     """Notebook rootdir of the firtt server found (that matches the filter, if given)"""
-    _, _, notebook_dir = url_token_and_notebook_dir_of_first_server_found(server_filt=server_filt)
+    _, _, notebook_dir = url_token_and_notebook_dir_of_first_server_found(
+        server_filt=server_filt
+    )
     return notebook_dir
 
 
 def get_path_of_current_notebook(kernel_id=None, server_filt=None):
     """Get the local filepath of the current notebook, from within notebook."""
-    url, token, notebook_dir = url_token_and_notebook_dir_of_first_server_found(server_filt=server_filt)
+    url, token, notebook_dir = url_token_and_notebook_dir_of_first_server_found(
+        server_filt=server_filt
+    )
     if kernel_id is None:
         kernel_id = get_current_kernel_id()
     notebook_path = _get_path_of_notebook(url, token, kernel_id)

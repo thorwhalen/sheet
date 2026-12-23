@@ -1,4 +1,5 @@
 """Tools to parse code"""
+
 import re
 from ast import parse as ast_parse
 from enum import Enum
@@ -15,7 +16,7 @@ except ImportError:
     except ModuleNotFoundError:
         raise ModuleNotFoundError(
             "Can't find a ast unparse function -- you'll need python 3.9+ or "
-            '(pip/conda) install astunparse'
+            "(pip/conda) install astunparse"
         )
 
 
@@ -58,34 +59,36 @@ def code_blocks(code_str: str, include_line_numbers=True):
             yield ast_unparse(ast_obj).strip()
 
 
-single_leading_space = re.compile(r'^\s')
+single_leading_space = re.compile(r"^\s")
 assert list(
     map(
-        lambda x: single_leading_space.sub('', x),
-        ['no space', ' one space', '  two spaces'],
+        lambda x: single_leading_space.sub("", x),
+        ["no space", " one space", "  two spaces"],
     )
-) == ['no space', 'one space', ' two spaces']
+) == ["no space", "one space", " two spaces"]
 
-all_space = re.compile(r'^\s*$')
-assert list(map(lambda x: bool(all_space.match(x)), [' \t\n\r', ' some non space'])) == [
+all_space = re.compile(r"^\s*$")
+assert list(
+    map(lambda x: bool(all_space.match(x)), [" \t\n\r", " some non space"])
+) == [
     True,
     False,
 ]
 
-line_starts_with_comment_re = re.compile(r'^\s*#')
+line_starts_with_comment_re = re.compile(r"^\s*#")
 
 _test_examples = [
-    '# comment',
-    '  \t  # comment',
-    '# comment # another',
-    '  this is # comment',
+    "# comment",
+    "  \t  # comment",
+    "# comment # another",
+    "  this is # comment",
 ]
 
 assert list(
     map(lambda x: bool(line_starts_with_comment_re.match(x)), _test_examples)
 ) == [True, True, True, False]
 
-Annot = Enum('Annot', 'CODE COMMENT SPACE')
+Annot = Enum("Annot", "CODE COMMENT SPACE")
 
 
 def annotate_lines(code_str):
